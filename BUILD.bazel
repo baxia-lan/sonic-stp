@@ -1,0 +1,31 @@
+"""sonic-stp Debian packages — migrated from rules/stp.mk."""
+
+load("//rules/bazel/deb:deb.bzl", "deb_package_set")
+
+package(default_visibility = ["//visibility:public"])
+
+deb_package_set(
+    name = "stp_debs",
+    srcs = glob(
+        ["**/*"],
+        exclude = [
+            ".git/**",
+            "BUILD.bazel",
+        ],
+    ),
+    build_deps = [
+        "//build/deb/sonic-swss-common:swss_common_dev",
+    ],
+    debian_dir = "debian",
+    declared_outputs = [
+        "stp_1.0.0_$(ARCH).deb",
+    ],
+    version = "1.0.0",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "stp",
+    actual = ":stp_debs",
+    visibility = ["//visibility:public"],
+)
